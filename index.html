@@ -9,6 +9,20 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <script>
     if (!new URLSearchParams(location.search).has('view')) {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (!location.hash && navigation?.type === 'reload' && 'scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+        addEventListener('pageshow', () => {
+          const showHome = () => {
+            if (!location.hash) window.scrollTo({ top:0, left:0, behavior:'instant' });
+          };
+          showHome();
+          requestAnimationFrame(() => {
+            showHome();
+            history.scrollRestoration = 'auto';
+          });
+        }, { once:true });
+      }
       const preload = document.createElement('link');
       const portrait = matchMedia('(max-width:760px) and (max-aspect-ratio:4/5)').matches;
       preload.rel = 'preload';
