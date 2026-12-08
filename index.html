@@ -512,6 +512,78 @@
       border-radius:clamp(6px,1.05vw,14px);
       box-shadow:0 6px 18px rgba(3,17,10,.24);
     }
+    @media (max-width:760px) {
+      .detail-page--film {
+        padding:78px clamp(12px,4vw,22px) 26px;
+        overflow-x:clip;
+        -webkit-text-size-adjust:100%;
+        text-size-adjust:100%;
+      }
+      .detail-page--film .detail-page__top {
+        display:flex;
+        gap:8px;
+        margin-bottom:14px;
+      }
+      .detail-page--film .detail-page__back {
+        min-height:40px;
+        padding:6px 12px;
+        font-size:12px;
+      }
+      .detail-page--film .detail-page__index {
+        margin-top:0;
+        font-size:10px;
+        white-space:nowrap;
+      }
+      .detail-page--film .detail-page__heading {
+        display:flex;
+        align-items:baseline;
+        gap:10px;
+        padding-bottom:10px;
+      }
+      .detail-page--film .detail-page__heading h1 {
+        font-size:clamp(25px,7vw,36px);
+        white-space:nowrap;
+      }
+      .detail-page--film .detail-page__heading p {
+        margin:0;
+        font-size:12px;
+        line-height:1.4;
+        text-align:right;
+      }
+      .detail-page--film .detail-page__content { margin-top:4px; }
+      .detail-page--film .film-ring { gap:4px; }
+      .detail-page--film .film-stage {
+        --card-width:clamp(134px,min(68vw,32svh),370px);
+        height:calc(var(--card-width) * 2.075 + 8px);
+        overflow:clip;
+      }
+      .detail-page--film .film-cover { top:calc(var(--card-width) * .14); }
+      .detail-page--film .film-cover[tabindex="0"] { z-index:1; }
+      .detail-page--film .film-reflection { mask-image:linear-gradient(to top,#000,transparent 14%); }
+      .detail-page--film .film-controls {
+        display:grid;
+        grid-template-columns:auto minmax(0,1fr) auto;
+        gap:7px;
+        font-size:12px;
+        line-height:1.35;
+      }
+      .detail-page--film .film-controls button,.detail-page--film .film-player button {
+        min-height:44px;
+        padding:6px 9px;
+        font-size:12px;
+        white-space:nowrap;
+      }
+      .detail-page--film .film-player {
+        width:calc(100% - 10px);
+        max-width:calc(100% - 10px);
+        max-height:calc(100dvh - 10px);
+      }
+      .detail-page--film .film-player form { padding:3px 7px; }
+      .detail-page--film .film-player video { max-height:calc(100dvh - 62px); }
+    }
+    @media (max-width:760px) and (max-height:640px) {
+      .detail-page--film .film-stage { --card-width:clamp(134px,min(68vw,30svh),370px); }
+    }
   </style>
 </head>
 <body>
@@ -618,6 +690,7 @@
         const grid = document.createElement('div');
         grid.className = 'project-grid';
         if (view === 'work-short' || view === 'work-tvc' || view === 'work-ai') {
+          page.classList.add('detail-page--film');
           const films = view === 'work-ai' ? [
             ['AI 作品 05', 'ai-work-5'],
             ['AI 作品 01', 'ai-work-1'],
