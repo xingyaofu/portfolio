@@ -7,6 +7,18 @@
   <meta name="theme-color" content="#08131d" />
   <title>邢耀富 · 摄影 / 剪辑</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <script>
+    if (!new URLSearchParams(location.search).has('view')) {
+      const preload = document.createElement('link');
+      const portrait = matchMedia('(max-width:760px) and (max-aspect-ratio:4/5)').matches;
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.type = 'image/webp';
+      preload.href = portrait ? './assets/greenhouse-hero-mobile.webp' : './assets/greenhouse-hero.webp';
+      preload.fetchPriority = 'high';
+      document.head.append(preload);
+    }
+  </script>
   <style>
     :root { --ink:#08131d; --paper:#f3f6f3; --lime:#f0529d; --soft:#aebdca; --line:rgba(205,226,239,.24); --serif:"Songti SC","STSong","Noto Serif CJK SC",serif; --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
     * { box-sizing:border-box; }
@@ -174,7 +186,7 @@
     @keyframes fogDrift { from { transform:translate3d(-3%,-2%,0) scale(1); } to { transform:translate3d(4%,3%,0) scale(1.08); } }
     @keyframes reveal { from { opacity:0; transform:translateY(24px) scale(.98); clip-path:inset(7% 0 0); } to { opacity:1; transform:none; clip-path:inset(0); } }
     @keyframes returnGrid { from { opacity:.35; transform:translateY(18px); } to { opacity:1; transform:none; } }
-    html.js [data-reveal] { opacity:0; transform:translate3d(0,34px,0); transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1); }
+    html.js [data-reveal] { opacity:0; transform:translate3d(0,34px,0); transition:opacity .42s cubic-bezier(.2,.8,.2,1),transform .42s cubic-bezier(.2,.8,.2,1); }
     html.js [data-reveal].is-visible { opacity:1; transform:translate3d(0,0,0); }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } .hero__hud h1 { transform:none !important; } html.js [data-reveal] { opacity:1; transform:none; } }
     @media (max-width:1000px) and (min-width:761px) { .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -375,27 +387,34 @@
     .shoot-gallery figcaption { padding:14px 16px; color:var(--paper); }
     @media (max-width:620px) { .shoot-gallery__grid { grid-template-columns:1fr; } }
     .hero::after {
-      opacity:1;
+      opacity:0;
       mix-blend-mode:normal;
       background:transparent;
-      backdrop-filter:none;
-      -webkit-backdrop-filter:none;
     }
     @media (prefers-reduced-motion:no-preference) {
-      .hero.is-entering .hero-art { animation:hero-push 2.6s cubic-bezier(.22,.72,.24,1) both; }
-      .hero.is-entering::after { animation:hero-glass 2.6s cubic-bezier(.22,.72,.24,1) both; }
-      .hero__hud-kicker { animation:hero-arrival .7s ease-out .12s both; }
-      .hero__hud h1 { animation:hero-arrival .95s cubic-bezier(.16,1,.3,1) .23s both; }
-      .hero__hud-caption { animation:hero-arrival .8s ease-out .48s both; }
-      .hero__transport { animation:hero-arrival .75s ease-out .65s both; }
+      .hero:is(.is-waiting,.is-entering)::after {
+        background:linear-gradient(rgba(198,225,166,.20),rgba(198,225,166,.20)),
+                   url("data:image/webp;base64,UklGRtICAABXRUJQVlA4IMYCAABwIACdASqAAHoAPrVMm0onODIms/OcUwAWiWMAxNDEJm5Kq/7D0PxOsdnALzoD3iBH/jo0RUx50zFsh+DZd0P/06Amb6az7F9wqV8VyezAxNVxaQQlTUjb3Dvroo4ljMXRDXYOEJupo2O865EyyPvE6n8fYh6FYlmSt+z2DPW7zUVB1HvrjZIxJmU4kHCdcy2Q5LMIdWZnM9xwmmDT72NXnX3/5XjSGrZ1yixOuDtRwJVI6jNNOgUn7HtaCQ5hu/jfeKBAlTWaqX//m+4IRC5u3NTDB8EKQYiaQ5+JoS+4B+8xOSYsP2VRpCrj8mrKFSOqk7hrgTxo7C0D/Aquate74aJkeWy3RjmzB9gAAP7r4fVLQcpebIfXqvuxMYTwg188syIrUa/HV6FN9ksSX0IUWCANPdrH+NbL1WcaH5VLg7QEXLOfY+DGS+/Vbg/7/n+R0JDnrLn0nNpiGlSCDU/VE/f1AL63ZgcGbtfqyTUIDY19S/d77fB/jKU/5m8CSHCBFOfcDi45oOnSLxwn9D2CqWfAaw51qQ/qVP4yrlKK5rZ1VvWw3Ao8udEnmvNm8u5ZutlsP5JIS3UmDX6PsRH5cS5EEgRcPrrLWirtkrwpBH3EWH5qhzA7HBMJW0FoI06dANpOG6gIYb8XR4Mz0TkyymT7JTQlw8WOmcRoHK/aS8pKTF1efcXCyoQ4hUdD/gUEWsBNcWz/7ud7ygGsRumMEDP4tVWfg29ZyQ35+RHklKetfmko1pbIfPkCkUF7L12/76dVK3HAfW2a8OKKOAuQ15gHcmSDppTecdZKlDxl34h+wzBJTroM/BJVLd18HQqTnyLnqQbyBQdAKM9Zy9q9NBDHRmYQ2SKLIKezf/6yuQzFvs0OEgDvexnUKkh39yC7GMckS4ISIcjQlyADtRD3/ZP8XuvXDO6+p1Vq7qSyB3OG+AAAAA==") center 55% / cover no-repeat;
+      }
+      .hero.is-waiting::after { opacity:1; transform:scale(2.25); }
+      .hero.is-entering .hero-art { animation:hero-push 1.65s cubic-bezier(.22,.72,.24,1) both; }
+      .hero.is-entering::after { animation:hero-glass 1.65s cubic-bezier(.22,.72,.24,1) both; }
+      .hero__hud-kicker { animation:hero-arrival .34s ease-out .05s both; }
+      .hero__hud h1 { animation:hero-arrival .48s cubic-bezier(.16,1,.3,1) .1s both; }
+      .hero__hud-caption { animation:hero-arrival .4s ease-out .2s both; }
+      .hero__transport { animation:hero-arrival .4s ease-out .32s both; }
+    }
+    @media (pointer:coarse) {
+      .section::before,.contact::before { animation:none; }
+      .film-player::backdrop { -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); }
     }
     @keyframes hero-push {
       from { transform:scale(2.25); }
       to { transform:scale(1); }
     }
     @keyframes hero-glass {
-      from { -webkit-backdrop-filter:blur(38px); backdrop-filter:blur(38px); background:rgba(198,225,166,.24); }
-      to { -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px); background:transparent; }
+      from { opacity:1; transform:scale(2.25); }
+      to { opacity:0; transform:scale(1); }
     }
     @keyframes hero-arrival {
       from { opacity:0; translate:0 18px; }
@@ -503,7 +522,11 @@
   </header>
   <main id="site-main">
     <section class="hero" id="top" aria-label="首页">
-      <img class="hero-art" src="./assets/greenhouse-hero.jpg" alt="" fetchpriority="high" />
+      <picture>
+        <source media="(max-width:760px) and (max-aspect-ratio:4/5)" srcset="./assets/greenhouse-hero-mobile.webp" type="image/webp" />
+        <source srcset="./assets/greenhouse-hero.webp" type="image/webp" />
+        <img class="hero-art" src="./assets/greenhouse-hero.jpg" alt="" loading="lazy" fetchpriority="high" />
+      </picture>
       <div class="hero__hud"><p class="hero__hud-kicker">[ XINGYAO FU ] · PHOTOGRAPHER / EDITOR</p><h1>XINGYAO FU</h1><p class="hero__hud-caption">用影像 建立感受</p><div class="hero__transport"><span>◀ PREVIOUS</span><i></i><span>PLAY</span><span>NEXT ▶</span></div></div>
     </section>
 
@@ -515,23 +538,23 @@
 
       <div class="category-grid" id="category-grid" aria-label="项目分类">
         <article class="category-card" data-category-card="tvc">
-          <button class="category-card__trigger" data-category="tvc" type="button" aria-label="查看 TVC 作品"><img src="./assets/tvc-work-1.jpg" alt="《5.12金三源云境》作品封面" /><span class="category-card__number">01</span><span class="category-card__content"><h3>TVC</h3><p>品牌叙事与商业影像</p></span></button>
-          <div class="category-detail"><div class="back-row"><button class="back-button" type="button" data-project-back>← 收起 TVC 作品</button><span class="active-label">01 / TVC</span></div><div class="project-grid"><article class="project"><img src="./assets/tvc-poster.jpg" alt="《途虎养车之送别》TVC 作品封面" /><div class="project__info"><div><h3 class="project__name">途虎养车之送别</h3><p class="project__meta">TVC / 商业影像</p></div><span class="project__watch">影片待接入</span></div></article></div></div>
+          <button class="category-card__trigger" data-category="tvc" type="button" aria-label="查看 TVC 作品"><img loading="lazy" decoding="async" src="./assets/tvc-work-1.jpg" alt="《5.12金三源云境》作品封面" /><span class="category-card__number">01</span><span class="category-card__content"><h3>TVC</h3><p>品牌叙事与商业影像</p></span></button>
+          <div class="category-detail"><div class="back-row"><button class="back-button" type="button" data-project-back>← 收起 TVC 作品</button><span class="active-label">01 / TVC</span></div><div class="project-grid"><article class="project"><img loading="lazy" decoding="async" src="./assets/tvc-poster.jpg" alt="《途虎养车之送别》TVC 作品封面" /><div class="project__info"><div><h3 class="project__name">途虎养车之送别</h3><p class="project__meta">TVC / 商业影像</p></div><span class="project__watch">影片待接入</span></div></article></div></div>
         </article>
         <article class="category-card" data-category-card="short">
-          <button class="category-card__trigger" data-category="short" type="button" aria-label="查看短视频作品"><img src="./assets/short-13441001148065441.jpg" alt="《Winnie氛围感》视频封面" /><span class="category-card__number">02</span><span class="category-card__content"><h3>短视频</h3><p>内容表达与节奏剪辑</p></span></button>
-          <div class="category-detail"><div class="back-row"><button class="back-button" type="button" data-project-back>← 收起短视频作品</button><span class="active-label">02 / SHORT FORM</span></div><div class="project-grid"><article class="project portrait"><img src="./assets/shortform-poster.jpg" alt="《章小蝶精致驻颜乳》短视频作品封面" /><div class="project__info"><div><h3 class="project__name">章小蝶精致驻颜乳</h3><p class="project__meta">短视频 / 产品内容</p></div><span class="project__watch">影片待接入</span></div></article></div></div>
+          <button class="category-card__trigger" data-category="short" type="button" aria-label="查看短视频作品"><img loading="lazy" decoding="async" src="./assets/short-13441001148065441.jpg" alt="《Winnie氛围感》视频封面" /><span class="category-card__number">02</span><span class="category-card__content"><h3>短视频</h3><p>内容表达与节奏剪辑</p></span></button>
+          <div class="category-detail"><div class="back-row"><button class="back-button" type="button" data-project-back>← 收起短视频作品</button><span class="active-label">02 / SHORT FORM</span></div><div class="project-grid"><article class="project portrait"><img loading="lazy" decoding="async" src="./assets/shortform-poster.jpg" alt="《章小蝶精致驻颜乳》短视频作品封面" /><div class="project__info"><div><h3 class="project__name">章小蝶精致驻颜乳</h3><p class="project__meta">短视频 / 产品内容</p></div><span class="project__watch">影片待接入</span></div></article></div></div>
         </article>
         <article class="category-card" data-category-card="ai">
-          <button class="category-card__trigger" data-category="ai" type="button" aria-label="查看 AI 作品"><img src="./assets/ai-work-5.jpg" alt="AI 作品 05 封面" /><span class="category-card__number">03</span><span class="category-card__content"><h3>AI</h3><p>AIGC 与产品视觉探索</p></span></button>
-          <div class="category-detail"><div class="back-row"><button class="back-button" type="button" data-project-back>← 收起 AI 作品</button><span class="active-label">03 / AI</span></div><div class="project-grid"><article class="project"><img src="./assets/ai-poster.jpg" alt="AI 产品广告作品封面" /><div class="project__info"><div><h3 class="project__name">AI 产品广告</h3><p class="project__meta">AIGC / 产品商业片</p></div><span class="project__watch">影片待接入</span></div></article></div></div>
+          <button class="category-card__trigger" data-category="ai" type="button" aria-label="查看 AI 作品"><img loading="lazy" decoding="async" src="./assets/ai-work-5.jpg" alt="AI 作品 05 封面" /><span class="category-card__number">03</span><span class="category-card__content"><h3>AI</h3><p>AIGC 与产品视觉探索</p></span></button>
+          <div class="category-detail"><div class="back-row"><button class="back-button" type="button" data-project-back>← 收起 AI 作品</button><span class="active-label">03 / AI</span></div><div class="project-grid"><article class="project"><img loading="lazy" decoding="async" src="./assets/ai-poster.jpg" alt="AI 产品广告作品封面" /><div class="project__info"><div><h3 class="project__name">AI 产品广告</h3><p class="project__meta">AIGC / 产品商业片</p></div><span class="project__watch">影片待接入</span></div></article></div></div>
         </article>
       </div>
     </section>
 
     <section class="section resume" id="about" aria-labelledby="about-heading">
       <div class="section-head"><div><p class="section-kicker">02 / ABOUT</p><h2 id="about-heading">关于我</h2></div><p class="section-description">以影像记录人物与品牌，以剪辑把内容推向完整的节奏。</p></div>
-      <div class="resume-image-wrap"><img class="resume-image" src="./assets/resume-final.png" width="1920" height="1080" alt="邢耀富个人简历，包含联系方式与项目经验" /></div>
+      <div class="resume-image-wrap"><img loading="lazy" decoding="async" class="resume-image" src="./assets/resume-final.png" width="1920" height="1080" alt="邢耀富个人简历，包含联系方式与项目经验" /></div>
     </section>
 
     <section class="section strengths" aria-labelledby="strengths-heading">
@@ -653,16 +676,27 @@
             ['章小蝶精致眼霜', 'short-zhang-4'],
             ['章小蝶精致驻颜乳', 'short-zhang-5']
           ];
+          const videoStorage = 'https://ocjkdntxcwvokmvmrwek.supabase.co';
+          const connect = document.createElement('link');
+          connect.rel = 'preconnect';
+          connect.href = videoStorage;
+          document.head.append(connect);
+          // These titles currently have only the site-hosted MP4.
+          const localOnly = new Set([
+            'short-batch-1', 'short-batch-9', 'short-batch-10', 'short-batch-11', 'short-batch-12',
+            'short-zhang-1', 'short-zhang-2', 'short-zhang-3', 'short-zhang-4', 'short-zhang-5'
+          ]);
           const ring = document.createElement('section');
           ring.className = 'film-ring';
           ring.setAttribute('aria-label', detail.title + '作品轮播');
           ring.innerHTML = '<div class="film-stage"></div><div class="film-controls"><button type="button">上一支</button><span aria-live="polite"></span><button type="button">下一支</button></div>';
           const stage = ring.querySelector('.film-stage');
           const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const stillRipples = reducedMotion.matches || window.matchMedia('(pointer: coarse)').matches;
           stage.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
             <filter id="film-water" color-interpolation-filters="sRGB">
               <feTurbulence type="fractalNoise" baseFrequency=".012 .16" numOctaves="2" seed="8" result="waves">
-                ${reducedMotion.matches ? '' : '<animate attributeName="baseFrequency" values=".012 .16;.018 .21;.012 .16" dur="4s" repeatCount="indefinite"/>'}
+                ${stillRipples ? '' : '<animate attributeName="baseFrequency" values=".012 .16;.018 .21;.012 .16" dur="4s" repeatCount="indefinite"/>'}
               </feTurbulence>
               <feDisplacementMap in="SourceGraphic" in2="waves" scale="9" xChannelSelector="R" yChannelSelector="G"/>
             </filter>
@@ -691,17 +725,32 @@
             audio.currentTime = 0;
             audio.play().catch(() => {});
           }
+          let cancelVideoStartup = () => {};
           const playFilm = ([title, filename]) => {
+            if (player.querySelector('video')) return;
             cue('play');
             const video = document.createElement('video');
             const localVideo = './assets/' + filename + '.mp4';
             const remoteFile = filename === 'tvc-work-14' ? 'mengniu' : filename;
-            video.src = 'https://ocjkdntxcwvokmvmrwek.supabase.co/storage/v1/object/public/portfolio-video/' + remoteFile + '.mp4';
-            video.addEventListener('error', () => {
-              if (!video.isConnected) return;
-              video.src = localVideo;
-              video.play().catch(() => {});
-            }, { once:true });
+            const preferHD = !localOnly.has(filename);
+            video.src = preferHD ? videoStorage + '/storage/v1/object/public/portfolio-video/' + remoteFile + '.mp4' : localVideo;
+            if (preferHD) {
+              let startupTimer;
+              let usingFallback = false;
+              const clearStartup = () => window.clearTimeout(startupTimer);
+              const useLocal = () => {
+                if (!video.isConnected || !player.open || usingFallback) return;
+                usingFallback = true;
+                clearStartup();
+                video.src = localVideo;
+                video.play().catch(() => {});
+              };
+              startupTimer = window.setTimeout(useLocal, 8000);
+              video.addEventListener('loadeddata', clearStartup, { once:true });
+              video.addEventListener('playing', clearStartup, { once:true });
+              video.addEventListener('error', useLocal, { once:true });
+              cancelVideoStartup = clearStartup;
+            }
             video.poster = './assets/' + filename + '.jpg';
             video.controls = true;
             video.playsInline = true;
@@ -709,7 +758,7 @@
               player.classList.toggle('is-landscape', view === 'work-tvc');
               video.addEventListener('loadedmetadata', () => {
                 player.classList.toggle('is-landscape', video.videoWidth > video.videoHeight);
-              }, { once:true });
+              });
             }
             video.setAttribute('aria-label', title);
             player.append(video);
@@ -717,20 +766,19 @@
             video.play().catch(() => {});
           };
           player.addEventListener('close', () => {
+            cancelVideoStartup();
             const video = player.querySelector('video');
             video.pause();
+            video.removeAttribute('src');
+            video.load();
             video.remove();
             covers[selected].focus();
           });
-          const covers = films.map(([title, filename], index) => {
+          const covers = films.map((_, index) => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'film-cover';
             button.innerHTML = '<img alt="" draggable="false"><img class="film-reflection" alt="" draggable="false"><span class="film-play-mark" aria-hidden="true"></span>';
-            for (const image of button.querySelectorAll('img')) {
-              image.src = './assets/' + filename + '.jpg';
-              image.decoding = 'async';
-            }
             button.addEventListener('click', () => {
               if (dragged) return;
               if (index !== selected) move(relative(index, selected));
@@ -750,6 +798,13 @@
             covers.forEach((button, index) => {
               const offset = relative(index, position);
               const distance = Math.abs(offset);
+              if (distance <= 3.6 && !button.dataset.posterLoaded) {
+                button.dataset.posterLoaded = 'true';
+                for (const image of button.querySelectorAll('img')) {
+                  image.decoding = 'async';
+                  image.src = './assets/' + films[index][1] + '.jpg';
+                }
+              }
               const angle = Math.max(-1.35, Math.min(1.35, offset * .39));
               const focus = Math.max(0, 1 - distance);
               const scale = Math.max(.64, .97 - distance * .09) + focus * .17;
@@ -765,7 +820,7 @@
           function updateFrame(now) {
             const elapsed = previousTime ? Math.min(48, now - previousTime) : 16;
             previousTime = now;
-            position += (target - position) * (1 - Math.exp(-elapsed / (dragged ? 42 : 105)));
+            position += (target - position) * (1 - Math.exp(-elapsed / (dragged ? 42 : 90)));
             const settled = Math.abs(target - position) < .002;
             if (settled) position = target;
             layout(position);
@@ -887,7 +942,7 @@
             <h2>拍摄现场</h2>
             <p>从机位和设备准备，到掌机拍摄与监视器画面确认。</p>
             <div class="shoot-gallery__grid">
-              <figure><img src="./assets/shoot-set.jpg" alt="室内拍摄现场，摄影机对着桌边的演员" decoding="async"><figcaption>现场机位 · 摄影机与演员走位</figcaption></figure>
+              <figure><img loading="lazy" src="./assets/shoot-set.jpg" alt="室内拍摄现场，摄影机对着桌边的演员" decoding="async"><figcaption>现场机位 · 摄影机与演员走位</figcaption></figure>
               <figure><img src="./assets/shoot-rig.jpg" alt="室内机位的摄影机、监视器与支撑设备" loading="lazy" decoding="async"><figcaption>设备准备 · 摄影机、监看与支撑</figcaption></figure>
               <figure><img src="./assets/shoot-operator.jpg" alt="邢耀富在窗边操作摄影机" loading="lazy" decoding="async"><figcaption>现场掌机 · 操作摄影机</figcaption></figure>
               <figure><img src="./assets/shoot-monitor.jpg" alt="现场监视器显示演员近景及构图框" loading="lazy" decoding="async"><figcaption>画面确认 · 通过监视器检查构图</figcaption></figure>
@@ -923,11 +978,17 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const heroArt = document.querySelector('.hero-art');
     if (heroArt && !document.getElementById('site-main').hidden && !window.location.hash && !reduceMotion) {
+      const openingHero = heroArt.closest('.hero');
       const startHero = () => {
-        if (heroArt.naturalWidth) heroArt.closest('.hero').classList.add('is-entering');
+        openingHero.classList.remove('is-waiting');
+        if (heroArt.naturalWidth) openingHero.classList.add('is-entering');
       };
       if (heroArt.complete) startHero();
-      else heroArt.addEventListener('load', startHero, { once:true });
+      else {
+        openingHero.classList.add('is-waiting');
+        heroArt.addEventListener('load', startHero, { once:true });
+        heroArt.addEventListener('error', startHero, { once:true });
+      }
     }
     if (!reduceMotion) {
       document.documentElement.classList.add('js');
@@ -965,21 +1026,23 @@
         });
       }
 
-      const sections = document.querySelectorAll('.section, .contact');
-      let scrollFrame = 0;
-      const updateParallax = () => {
-        const viewportCenter = window.innerHeight * .5;
-        sections.forEach(section => {
-          const rect = section.getBoundingClientRect();
-          const distance = (rect.top + rect.height * .5 - viewportCenter) / window.innerHeight;
-          section.style.setProperty('--section-parallax', `${Math.max(-20, Math.min(20, distance * -18)).toFixed(1)}px`);
-        });
-        scrollFrame = 0;
-      };
-      const queueParallax = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateParallax); };
-      window.addEventListener('scroll', queueParallax, { passive:true });
-      window.addEventListener('resize', queueParallax, { passive:true });
-      queueParallax();
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const sections = document.querySelectorAll('.section, .contact');
+        let scrollFrame = 0;
+        const updateParallax = () => {
+          const viewportCenter = window.innerHeight * .5;
+          sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            const distance = (rect.top + rect.height * .5 - viewportCenter) / window.innerHeight;
+            section.style.setProperty('--section-parallax', `${Math.max(-20, Math.min(20, distance * -18)).toFixed(1)}px`);
+          });
+          scrollFrame = 0;
+        };
+        const queueParallax = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateParallax); };
+        window.addEventListener('scroll', queueParallax, { passive:true });
+        window.addEventListener('resize', queueParallax, { passive:true });
+        queueParallax();
+      }
     }
 
     async function copyText(value) {
