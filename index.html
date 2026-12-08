@@ -512,6 +512,11 @@
       border-radius:clamp(6px,1.05vw,14px);
       box-shadow:0 6px 18px rgba(3,17,10,.24);
     }
+    .resume-image-link { display:block; border-radius:clamp(6px,1.05vw,14px); }
+    .resume-image-link[hidden] { display:none; }
+    .resume-image-link:focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+    .resume-image-error { margin:0; padding:14px; color:var(--soft); font-size:14px; }
+    .resume-image-error a { color:var(--paper); }
     @media (max-width:760px) {
       .detail-page--film {
         padding:78px clamp(12px,4vw,22px) 26px;
@@ -626,7 +631,16 @@
 
     <section class="section resume" id="about" aria-labelledby="about-heading">
       <div class="section-head"><div><p class="section-kicker">02 / ABOUT</p><h2 id="about-heading">关于我</h2></div><p class="section-description">以影像记录人物与品牌，以剪辑把内容推向完整的节奏。</p></div>
-      <div class="resume-image-wrap"><img loading="lazy" decoding="async" class="resume-image" src="./assets/resume-final.png" width="1920" height="1080" alt="邢耀富个人简历，包含联系方式与项目经验" /></div>
+      <div class="resume-image-wrap">
+        <a class="resume-image-link" href="./assets/resume-final.png" aria-label="打开原尺寸简历">
+          <picture>
+            <source media="(max-width:760px)" srcset="./assets/resume-mobile.webp" type="image/webp" />
+            <source srcset="./assets/resume-detail.webp" type="image/webp" />
+            <img class="resume-image" src="./assets/resume-compatible.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="邢耀富个人简历，包含联系方式与项目经验" />
+          </picture>
+        </a>
+        <p class="resume-image-error" hidden>简历图片暂时没加载出来。<a href="./assets/resume-final.png">打开原尺寸简历</a></p>
+      </div>
     </section>
 
     <section class="section strengths" aria-labelledby="strengths-heading">
@@ -1047,6 +1061,20 @@
         window.history.back();
       }
     });
+
+    const resumeImage = document.querySelector('.resume-image');
+    resumeImage.addEventListener('error', () => {
+      const picture = resumeImage.closest('picture');
+      const source = picture.querySelector('source');
+      if (source) {
+        picture.querySelectorAll('source').forEach(option => option.remove());
+        resumeImage.loading = 'eager';
+      } else {
+        resumeImage.closest('.resume-image-link').hidden = true;
+        document.querySelector('.resume-image-error').hidden = false;
+      }
+    });
+    if (window.location.hash === '#about') resumeImage.loading = 'eager';
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const heroArt = document.querySelector('.hero-art');
